@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mt-4 mb-3">Détails de l'article</h1>
+
+  <p><strong>Article ID:</strong>
+    {% if article_id %}{{ article_id }}{% elif article %}{{ article.id }}{% else %}-{% endif %}
+  </p>
+
+  {% if article %}
+    <h2>{{ article.nom }}</h2>
+    <p>{{ article.description|linebreaks }}</p>
+    <p><strong>Prix:</strong> {{ article.prix }}</p>
+    <p><strong>Stock:</strong> {{ article.stock }}</p>
+    {% if article.image %}
+      <img src="{{ article.image.url }}" alt="{{ article.nom }}" style="max-width:300px;"/>
+    {% endif %}
+  {% else %}
+    <p>Informations détaillées non fournies (la vue doit passer l'objet `article`).</p>
+  {% endif %}
+</div>
+{% endblock %}

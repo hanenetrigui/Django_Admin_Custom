@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mt-4 mb-3">Détails de la commande</h1>
+
+
+  {% if order %}
+    <h4>Client</h4>
+    <p>{{ order.client }}</p>
+    <h4>Articles</h4>
+    <ul>
+      {% for a in order.articles.all %}
+        <li>{{ a.quantite }} x {{ a.produit.nom }} — {{ a.prix }}</li>
+      {% empty %}
+        <li>Aucun article.</li>
+      {% endfor %}
+    </ul>
+    <p><strong>Prix total:</strong> {{ order.prix_total }}</p>
+  {% else %}
+    <p>Informations détaillées non fournies (la vue doit passer l'objet `order`).</p>
+  {% endif %}
+</div>
+{% endblock %}

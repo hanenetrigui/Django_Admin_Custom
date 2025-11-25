@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mt-4 mb-3">Articles de commande par client</h1>
+
+  {% if client_articles %}
+    {% for group in client_articles %}
+      <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <div>
+            <strong>Client:</strong> {{ group.client.prenom }} {{ group.client.nom }}
+            <div class="small text-muted">Email: {{ group.client.email }}</div>
+          </div>
+          <div>
+            <a class="btn btn-sm btn-secondary" href="{% url 'client_detail' group.client.id %}">Voir client</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Produit</th>
+                  <th>Quantité</th>
+                  <th>Prix</th>
+                  <th>Commande ID</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for a in group.articles %}
+                  <tr>
+                    <td>{{ a.id }}</td>
+                    <td>{% if a.produit %}{{ a.produit.nom }}{% else %}-{% endif %}</td>
+                    <td>{{ a.quantite }}</td>
+                    <td>{{ a.prix }}</td>
+                    <td>{{ a.commande.id }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-primary" href="{% url 'article_detail' a.id %}">Détails</a>
+                      <a class="btn btn-sm btn-secondary" href="{% url 'order_detail' a.commande.id %}">Voir Commande</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="alert alert-info">Aucun article de commande trouvé.</div>
+  {% endif %}
+
+</div>
+{% endblock %}

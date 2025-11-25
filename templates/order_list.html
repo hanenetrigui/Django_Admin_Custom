@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mt-4 mb-3">Commandes</h1>
+    <div>
+      {% if request.path|slice:":7" == "/admin/" %}
+        <a class="btn btn-sm btn-success" href="{% url 'products_admin:admin_order_add' %}">Ajouter</a>
+        <a class="btn btn-sm btn-secondary" href="{% url 'products_admin:admin_order_list' %}">Actualiser</a>
+      {% else %}
+        <a class="btn btn-sm btn-success" href="{% url 'order_add' %}">Ajouter</a>
+        <a class="btn btn-sm btn-secondary" href="{% url 'order_list' %}">Actualiser</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr><th>ID</th><th>Client</th><th>Statut</th><th>Prix total</th><th>Créé le</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% if orders %}
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.client }}</td>
+            <td>{{ o.statut }}</td>
+            <td>{{ o.prix_total|floatformat:2 }}</td>
+            <td>{{ o.cree_le }}</td>
+            <td>
+              {% if request.path|slice:":7" == "/admin/" %}
+                <a class="btn btn-sm btn-primary" href="{% url 'products_admin:admin_order_detail' o.id %}">Détails</a>
+                <a class="btn btn-sm btn-warning" href="{% url 'products_admin:admin_order_edit' o.id %}">Modifier</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'products_admin:admin_order_delete' o.id %}">Supprimer</a>
+              {% else %}
+                <a class="btn btn-sm btn-primary" href="{% url 'order_detail' o.id %}">Détails</a>
+                <a class="btn btn-sm btn-warning" href="{% url 'order_edit' o.id %}">Modifier</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'order_delete' o.id %}">Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6">Aucune commande.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

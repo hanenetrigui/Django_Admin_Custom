@@ -1,0 +1,18 @@
+{% load static %}
+<div class="image-widget">
+  {% if widget.preview_url %}
+    <div class="mb-2">
+      <img src="{{ widget.preview_url }}" alt="preview" class="img-thumbnail" style="max-height:200px;" />
+    </div>
+  {% endif %}
+
+  <div>
+    {{ widget.input }}
+  </div>
+
+  {% if widget.clear_template %}
+    <div class="form-check mt-2">
+      {{ widget.clear_template }}
+    </div>
+  {% endif %}
+</div>

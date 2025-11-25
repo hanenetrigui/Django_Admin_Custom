@@ -1,0 +1,33 @@
+/* Custom admin styles: modern, clean tweaks */
+body {
+  background: #f4f7fb;
+}
+
+#site-name a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar {
+  background: linear-gradient(90deg,#0a7085,#09728c);
+}
+
+.module h2,
+.app-list h2 {
+  color: #333;
+}
+
+.custom-login-panel {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.field-image img {
+  border-radius: 4px;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 768px) {
+  .navbar .container-fluid { padding-left: 0.5rem; padding-right: 0.5rem; }
+}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mt-4 mb-3">Confirmer la suppression</h1>
+  <p>Êtes-vous sûr de vouloir supprimer cet élément ?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a class="btn btn-secondary" href="{{ request.META.HTTP_REFERER|default:'/' }}">Annuler</a>
+  </form>
+</div>
+{% endblock %}

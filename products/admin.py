@@ -1,5 +1,6 @@
 from django.contrib import admin
 from .models import *
+from django.utils.html import format_html
 
 # ------------------- Categorie -------------------
 @admin.register(Categorie)
@@ -12,10 +13,17 @@ class CategorieAdmin(admin.ModelAdmin):
 # ------------------- Produit -------------------
 @admin.register(Produit)
 class ProduitAdmin(admin.ModelAdmin):
-    list_display = ('nom', 'description', 'categorie', 'image', 'prix', 'stock', 'actif', 'cree_le', 'modifie_le')
+    list_display = ('nom', 'description', 'categorie', 'image_tag', 'prix', 'stock', 'actif', 'cree_le', 'modifie_le')
     search_fields = ('nom', 'categorie__nom')
     list_filter = ('categorie', 'actif', 'cree_le', 'modifie_le')
     list_editable = ('prix', 'stock', 'actif')
+    readonly_fields = ('image_tag',)
+
+    def image_tag(self, obj):
+        if obj.image:
+            return format_html('<img src="{}" style="width:48px;height:auto;border-radius:4px;" />', obj.image.url)
+        return '-'
+    image_tag.short_description = 'Image'
 
 
 # ------------------- Client -------------------

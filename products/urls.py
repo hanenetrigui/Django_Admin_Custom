@@ -1,0 +1,32 @@
+from django.urls import path
+from .views import *
+
+urlpatterns = [
+    path('', dashboard, name='dashboard'),
+    path('produits/', product_list, name='product_list'),
+    path('produits/add/', ProduitCreate.as_view(), name='product_add'),
+    path('produits/<int:pk>/edit/', ProduitUpdate.as_view(), name='product_edit'),
+    path('produits/<int:pk>/delete/', ProduitDelete.as_view(), name='product_delete'),
+    path('produits/<int:product_id>/', product_detail, name='product_detail'),
+    path('categories/', category_list, name='category_list'),
+    path('categories/add/', CategorieCreate.as_view(), name='category_add'),
+    path('categories/<int:pk>/edit/', CategorieUpdate.as_view(), name='category_edit'),
+    path('categories/<int:pk>/delete/', CategorieDelete.as_view(), name='category_delete'),
+    path('categories/<int:category_id>/', category_detail, name='category_detail'),
+    path('clients/', client_list, name='client_list'),
+    path('clients/add/', ClientCreate.as_view(), name='client_add'),
+    path('clients/<int:pk>/edit/', ClientUpdate.as_view(), name='client_edit'),
+    path('clients/<int:pk>/delete/', ClientDelete.as_view(), name='client_delete'),
+    path('clients/<int:client_id>/', client_detail, name='client_detail'),
+    path('commandes/', order_list, name='order_list'),
+    path('logout/', logout_view, name='logout'),
+    path('commandes/add/', CommandeCreate.as_view(), name='order_add'),
+    path('commandes/<int:pk>/edit/', CommandeUpdate.as_view(), name='order_edit'),
+    path('commandes/<int:pk>/delete/', CommandeDelete.as_view(), name='order_delete'),
+    path('register/', register, name='register'),
+    path('login/', login, name='login'),
+    path('forgot-password/', forgot_password, name='forgot_password'),
+    path('commandes/<int:order_id>/', order_detail, name='order_detail'),
+    path('ArticleCommande/', article_list, name='article_list'),
+    path('ArticleCommande/<int:article_id>/', article_detail, name='article_detail'),
+]

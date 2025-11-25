@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                                        <!-- Recent items: products and orders -->
+                                        <div class="row">
+                                                <div class="col-lg-6 mb-4">
+                                                        <div class="card shadow mb-4">
+                                                                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                                                        <h6 class="m-0 font-weight-bold text-primary">Nouveaux produits</h6>
+                                                                        <div>
+                                                                            {% if request.path|slice:":7" == "/admin/" %}
+                                                                            <a class="btn btn-sm btn-success" href="{% url 'products_admin:admin_product_add' %}">Ajouter</a>
+                                                                            <a class="btn btn-sm btn-secondary" href="{% url 'products_admin:admin_product_list' %}">Voir tout</a>
+                                                                            {% else %}
+                                                                            <a class="btn btn-sm btn-success" href="{% url 'product_add' %}">Ajouter</a>
+                                                                            <a class="btn btn-sm btn-secondary" href="{% url 'product_list' %}">Voir tout</a>
+                                                                            {% endif %}
+                                                                        </div>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                        {% if recent_products %}
+                                                                            <ul class="list-group">
+                                                                                {% for p in recent_products %}
+                                                                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                                                        <div class="d-flex align-items-center">
+                                                                                            {% if p.image %}
+                                                                                                <img src="{{ p.image.url }}" alt="{{ p.nom }}" style="width:48px;height:48px;object-fit:cover;margin-right:12px;" class="img-thumbnail">
+                                                                                            {% else %}
+                                                                                                <img src="{% static 'img/undraw_profile.svg' %}" alt="no image" style="width:48px;height:48px;object-fit:cover;margin-right:12px;" class="img-thumbnail">
+                                                                                            {% endif %}
+                                                                                            <div>
+                                                                                                <strong>{{ p.nom }}</strong>
+                                                                                                <div class="small text-muted">Catégorie: {{ p.categorie.nom }}</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            {% if request.path|slice:":7" == "/admin/" %}
+                                                                                            <a class="btn btn-sm btn-primary" href="{% url 'products_admin:admin_product_detail' p.id %}">Détails</a>
+                                                                                            {% else %}
+                                                                                            <a class="btn btn-sm btn-primary" href="{% url 'product_detail' p.id %}">Détails</a>
+                                                                                            {% endif %}
+                                                                                        </div>
+                                                                                    </li>
+                                                                                {% endfor %}
+                                                                            </ul>
+                                                                        {% else %}
+                                                                            <div class="text-muted">Aucun produit récent.</div>
+                                                                        {% endif %}
+                                                                </div>
+                                                        </div>
+                                                </div>
+
+                                                <div class="col-lg-6 mb-4">
+                                                        <div class="card shadow mb-4">
+                                                                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                                                        <h6 class="m-0 font-weight-bold text-primary">Commandes récentes</h6>
+                                                                        <div>
+                                                                            <a class="btn btn-sm btn-success" href="{% url 'order_add' %}">Ajouter</a>
+                                                                            <a class="btn btn-sm btn-secondary" href="{% url 'order_list' %}">Voir tout</a>
+                                                                        </div>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                        {% if recent_orders %}
+                                                                            <div class="table-responsive">
+                                                                                <table class="table table-sm">
+                                                                                    <thead>
+                                                                                        <tr><th>ID</th><th>Client</th><th>Prix</th><th>Statut</th><th>Créé le</th><th></th></tr>
+                                                                                    </thead>
+                                                                                    <tbody>
+                                                                                        {% for o in recent_orders %}
+                                                                                            <tr>
+                                                                                                <td>{{ o.id }}</td>
+                                                                                                <td>{{ o.client }}</td>
+                                                                                                <td>{{ o.prix_total|floatformat:2 }}</td>
+                                                                                                <td>{{ o.statut }}</td>
+                                                                                                <td class="small text-muted">{{ o.cree_le|date:"SHORT_DATETIME_FORMAT" }}</td>
+                                                                                                <td><a class="btn btn-sm btn-primary" href="{% url 'order_detail' o.id %}">Détails</a></td>
+                                                                                            </tr>
+                                                                                        {% endfor %}
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </div>
+                                                                        {% else %}
+                                                                            <div class="text-muted">Aucune commande récente.</div>
+                                                                        {% endif %}
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Commandes</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ orders_count }}</div>
+                                            <a class="small" href="{% url 'order_list' %}">Voir les commandes</a>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Row -->
+
+                    
+
+   
+{% endblock %}

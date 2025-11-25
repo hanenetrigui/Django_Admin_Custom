@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mt-4 mb-3">Catégorie: {{ category.nom }}</h1>
+  <p>{{ category.description|default:'(pas de description)' }}</p>
+
+  <h4>Produits dans cette catégorie</h4>
+  <ul class="list-group">
+    {% if produits %}
+      {% for p in produits %}
+        <li class="list-group-item">
+          <a href="{% url 'product_list' %}">{{ p.nom }}</a> — {{ p.prix }}
+        </li>
+      {% endfor %}
+    {% else %}
+      <li class="list-group-item">Aucun produit dans cette catégorie.</li>
+    {% endif %}
+  </ul>
+</div>
+{% endblock %}

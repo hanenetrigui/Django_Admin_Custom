@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mt-4 mb-3">Catégories</h1>
+    <div>
+      <a class="btn btn-sm btn-success" href="{% url 'category_add' %}">Ajouter</a>
+      <a class="btn btn-sm btn-secondary" href="{% url 'category_list' %}">Actualiser</a>
+    </div>
+  </div>
+
+  <ul class="list-group">
+    {% if categories %}
+      {% for c in categories %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ c.nom }}</strong>
+            <div class="small text-muted">{{ c.description|default:'—' }}</div>
+            <div class="small text-muted">{{ c.cree_le }} ({{ c.modifie_le }})</div>
+          </div>
+          <div>
+            {% if request.path|slice:":7" == "/admin/" %}
+              <a class="btn btn-sm btn-primary" href="{% url 'products_admin:admin_category_detail' c.id %}">Détails</a>
+              <a class="btn btn-sm btn-warning" href="{% url 'products_admin:admin_category_edit' c.id %}">Modifier</a>
+              <a class="btn btn-sm btn-danger" href="{% url 'products_admin:admin_category_delete' c.id %}">Supprimer</a>
+            {% else %}
+              <a class="btn btn-sm btn-primary" href="{% url 'category_detail' c.id %}">Détails</a>
+              <a class="btn btn-sm btn-warning" href="{% url 'category_edit' c.id %}">Modifier</a>
+              <a class="btn btn-sm btn-danger" href="{% url 'category_delete' c.id %}">Supprimer</a>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    {% else %}
+      <li class="list-group-item">Aucune catégorie.</li>
+    {% endif %}
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mt-4 mb-3">Détails du client</h1>
+
+  <p><strong>Client ID:</strong> {% if client_id %}{{ client_id }}{% elif client %}{{ client.id }}{% else %}-{% endif %}</p>
+
+  {% if client %}
+    <h3>{{ client.prenom }} {{ client.nom }}</h3>
+    <p><strong>Email:</strong> {{ client.email }}</p>
+    <p><strong>Téléphone:</strong> {{ client.telephone|default:'—' }}</p>
+    <p><strong>Adresse:</strong> {{ client.adresse|default:'—' }}</p>
+
+    <h4 class="mt-4">Commandes</h4>
+    <ul class="list-group">
+      {% for cmd in commandes %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            Commande #{{ cmd.id }} — {{ cmd.statut }} — {{ cmd.prix_total }}
+          </div>
+          <div>
+            <a class="btn btn-sm btn-primary" href="{% url 'order_detail' cmd.id %}">Voir</a>
+          </div>
+        </li>
+      {% empty %}
+        <li class="list-group-item">Aucune commande pour ce client.</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Client non trouvé.</p>
+  {% endif %}
+
+    {% if request.path|slice:":7" == "/admin/" %}
+      <a class="btn btn-secondary mt-3" href="{% url 'products_admin:admin_client_list' %}">Retour à la liste</a>
+    {% else %}
+      <a class="btn btn-secondary mt-3" href="{% url 'client_list' %}">Retour à la liste</a>
+    {% endif %}
+</div>
+{% endblock %}
